@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>angst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Define CSS variables for colors to make them easily modifiable */
+      --primary-green: #00cd33;
+      --secondary-green: #00ff37;
+      --text-shadow-green: #8fbe91;
+      --alert-background: #90ee90;
+      --alert-border: purple;
+      --alert-button-bg: purple;
+      --alert-button-hover: darkmagenta;
+      --text-dark: #333;
+      --background-black: black;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      /* Changed to overflow-y: auto to allow vertical scrolling if content exceeds viewport */
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: url('background3.jpg') no-repeat left center fixed;
+      font-family: 'Courier Prime', 'Courier New Bold', monospace, 'Courier New', Courier;
+      display: flex;
+      flex-direction: column;
+      position: relative; /* ← this line added */
+}
+
+    
+
+    /* Background image is applied to a pseudo-element for better control and layering */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('background3.jpg') no-repeat left center fixed;
+      background-size: cover;
+      opacity: 0.9; /* Adjust opacity as needed to make text readable */
+      z-index: -1; /* Place it behind other content */
+    }
+
+    /* Top-left text */
+    .top-left {
+      position: relative; /* Changed to relative as it's part of the flex flow now */
+      padding: 2rem 1rem; /* Use padding for spacing */
+      color: var(--primary-green);
+      font-size: 2.5rem; /* Base font size, adjust with media queries */
+      text-shadow: 0 0 8px var(--text-shadow-green);
+      max-width: 90%; /* Prevent text from spanning full width on large screens */
+      margin: 2rem auto 1rem; /* Center the text block horizontally with margin */
+      text-align: center; /* Center the text within its block */
+    }
+
+    /* Responsive adjustments for top-left text */
+    @media (min-width: 769px) {
+      .top-left {
+        font-size: 5rem;
+        padding: 10rem 4rem 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-left {
+        font-size: 3rem;
+        padding: 5rem 1rem 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .top-left {
+        font-size: 1.8rem; /* Slightly smaller for very small devices */
+        padding: 2rem 0.5rem 0.5rem;
+      }
+    }
+
+    .sketch-container {
+      display: flex;
+      justify-content: center; /* Center the sketch horizontally */
+      align-items: flex-end; /* Align to the bottom of the container */
+      width: 100%;
+      flex-grow: 1; /* Allows the sketch container to take up available space */
+      padding-top: 2rem; /* Add some space above the sketch */
+    }
+
+    .sketch-container canvas {
+      max-width: 100%; /* Ensure the canvas is responsive */
+      height: auto; /* Maintain aspect ratio */
+      display: block; /* Remove extra space below the canvas */
+    }
+
+    /* Bottom-right button image + caption */
+    .bottom-right {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      text-align: center;
+      z-index: 1000;
+      padding: 10px; /* Add some padding around the button area */
+      background: rgba(0, 0, 0, 0.5); /* Semi-transparent background for readability */
+      border-radius: 10px;
+    }
+
+    .clickable-image {
+      border: none;
+      cursor: pointer;
+      width: 120px; /* Adjusted slightly for mobile */
+      max-width: 100%; /* Ensure it doesn't overflow */
+      height: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .clickable-image:hover {
+      transform: scale(1.05);
+    }
+
+    .caption {
+      font-size: 1.5rem; /* Base font size */
+      color: var(--secondary-green);
+      margin-top: 5px;
+      font-family: monospace;
+      animation: blink 1s steps(1) infinite;
+    }
+
+    /* Responsive adjustments for button and caption */
+    @media (max-width: 480px) {
+      .bottom-right {
+        bottom: 10px;
+        right: 10px;
+      }
+      .clickable-image {
+        width: 80px;
+      }
+      .caption {
+        font-size: 1rem;
+      }
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    /* Alert Box Styles */
+    .alert-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: var(--alert-background);
+      border: 3px solid var(--alert-border);
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      z-index: 2000;
+      display: none;
+      text-align: center;
+      font-family: 'Courier Prime', 'Courier New Bold', monospace, 'Courier New', Courier;
+      color: var(--text-dark);
+      max-width: 90%; /* More aggressive max-width for smaller screens */
+      width: 400px;
+    }
+
+    .alert-box p {
+      margin: 0 0 20px 0;
+      font-size: 1.5rem; /* Adjusted base font size for consistency */
+      line-height: 1.4;
+    }
+
+    /* Responsive adjustments for alert box */
+    @media (max-width: 480px) {
+      .alert-box {
+        padding: 15px;
+        width: 95%; /* Even wider on very small screens */
+      }
+      .alert-box p {
+        font-size: 1.1rem;
+      }
+      .alert-box button {
+        padding: 10px 20px;
+        font-size: 1rem;
+      }
+    }
+
+    .alert-box button {
+      background-color: var(--alert-button-bg);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: 'Courier Prime', 'Courier New Bold', monospace, 'Courier New', Courier;
+      font-size: 1.2rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .alert-box button:hover {
+      background-color: var(--alert-button-hover);
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+</head>
+<body>
+  <div class="top-left">
+    wait patiently for your turn
+    <br>
+    <br>
+    When the person before you is finished, please click the button below to receive further instructions.
+    <br>
+    <br>
+    Meanwhile, play around with the interactive artwork below by dragging your finger across the screen, or pressing the screen.
+  </div>
+
+  <div class="sketch-container" id="sketch-container">
+    </div>
+
+  <div class="bottom-right">
+    <a href="Indexwait2.html">
+      <img src="Pac-Man Sticker.gif" alt="Go Button" class="clickable-image"
+           onerror="this.onerror=null; this.src='https://placehold.co/150x150/FF69B4/FFFFFF?text=Go!';"/>
+    </a>
+    <div class="caption">next task</div>
+  </div>
+
+  <div id="customAlert" class="alert-box">
+    <p>Move to stand on feet immediately...
+        <br>
+        <br>
+        click *STAY* once completed task.
+    </p>
+    <button id="alertDoneButton">STAY</button>
+  </div>
+
+  <script>
+    // Wait for the entire page to load
+    window.onload = function() {
+      const alertBox = document.getElementById('customAlert');
+      const alertDoneButton = document.getElementById('alertDoneButton');
+
+      // Show the alert after 1 second
+      setTimeout(function() {
+        if (alertBox) {
+          alertBox.style.display = 'block';
+        }
+      }, 1000); // 1000 milliseconds = 1 second
+
+      // When the "Done" button is clicked, hide the alert
+      if (alertDoneButton) {
+        alertDoneButton.addEventListener('click', function() {
+          if (alertBox) {
+            alertBox.style.display = 'none';
+          }
+        });
+      }
+    };
+  </script>
+  <script src="sketch1.js"></script>
+</body>
+</html>

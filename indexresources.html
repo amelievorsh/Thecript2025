@@ -1,0 +1,159 @@
+<head>
+  <meta charset="UTF-8" />
+  <title>Interactive Artwork Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Importing Geo font (missing before) -->
+  <link href="https://fonts.googleapis.com/css2?family=Geo&display=swap" rel="stylesheet">
+
+  <!-- Courier Prime already included correctly -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Your CSS */
+  </style>
+</head>
+
+<style>
+  :root {
+    /* Define CSS variables for easier color management */
+    --body-bg-color: #71976c;
+    --heading-color: #94b2f8;
+    --heading-shadow-dark: #140c4b;
+    --heading-shadow-purple: #7a196d;
+    --text-box-bg: rgba(0, 0, 0, 0.9);
+    --text-box-color: #37ca48;
+    --text-box-shadow-dark: #031612;
+    --text-box-border: #54e5ff;
+    --text-box-glow: #0e773f;
+    --link-color: #3cf6f6;
+    --link-hover-shadow: #fff;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: url('background6.jpg') no-repeat center center fixed;
+    background-color: var(--body-bg-color); /* Use CSS variable */
+    background-size: cover;
+    font-family: 'Geo', sans-serif; /* Use the font you prefer */
+    color: var(--body-bg-color); /* Consider if this color is intended for body text, typically it's for background */
+    text-align: center;
+    display: flex; /* Use flexbox for easy centering */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    min-height: 100vh; /* Ensure body takes at least full viewport height */
+    overflow-y: auto; /* Allow scrolling if content is too long */
+  }
+
+  .top-left {
+    position: absolute;
+    top: 2rem; /* This might be very far down on smaller screens */
+    left: 20rem;  /* This might be very far to the right on smaller screens */
+    color: #08f342;
+    font-size: 25rem;
+    text-shadow: 0 0 8px #8fbe91;
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 768px) {
+      top: 1rem;
+      left: 1.5rem;
+      font-size: 7rem;
+    }
+    @media (max-width: 480px) {
+      top: 2rem;
+      left: 1rem;
+      font-size: 5rem;
+    }
+  }
+
+  .top-left h1 {
+    font-size: 2.3rem;
+    color: var(--heading-color);
+    text-shadow: 0 0 5px var(--heading-shadow-dark), 0 0 10px var(--heading-shadow-purple);
+    margin: 1rem 0;
+  }
+
+  .text-box {
+    width: 90%; /* Responsive width for mobile */
+    max-width: 500px; /* Max width for larger screens */
+    background-color: var(--text-box-bg);
+    padding: 20px;
+    color: var(--text-box-color);
+    text-shadow: 0 0 5px var(--text-box-shadow-dark), 0 0 10px var(--heading-shadow-purple);
+    font-size: 16px;
+    border: 2px solid var(--text-box-border);
+    box-shadow: 0 0 12px var(--text-box-glow);
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+    position: relative; /* Remove absolute positioning for centering with flexbox */
+    margin: 20px auto; /* Add some vertical margin and center if flexbox isn't full height */
+  }
+
+  .text-box p {
+    line-height: 1.6; /* Improve readability for paragraphs */
+  }
+
+  a {
+    color: var(--link-color);
+    text-decoration: none;
+    word-break: break-word; /* Ensure long URLs wrap on small screens */
+  }
+
+  a:hover {
+    text-shadow: 0 0 10px var(--link-hover-shadow);
+  }
+
+  /* Media Queries for enhanced responsiveness */
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2rem;
+    }
+    .text-box {
+      padding: 15px;
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    h1 {
+      font-size: 2rem;
+    }
+    .text-box {
+      padding: 10px;
+      font-size: 25px;
+      width: 95%; /* Make it slightly wider on very small screens */
+    }
+  }
+
+</style>
+</head>
+
+
+<body>
+
+  <div class="top-left">
+      <h1> TIME TO EDUCATE YOURSELF</h1>
+  </div>
+ 
+
+<div class="text-box">
+  <h1>LINKS (for further reading)</h1>
+  <p>
+    <a href="https://www.goodreads.com/book/show/42771901-how-to-do-nothing" target="_blank" rel="noopener noreferrer">how to do nothing</a><br>
+    <a href="https://legacyrussell.com/GLITCHFEMINISM" target="_blank" rel="noopener noreferrer">glitch feminism</a><br>
+    <a href="https://www.taylorfrancis.com/..." target="_blank" rel="noopener noreferrer">Sampling Sexuality</a><br>
+    <a href="https://cyberfeminismindex.com/" target="_blank" rel="noopener noreferrer">cyberfeminism index</a><br>
+    <a href="https://en.wikipedia.org/wiki/Demoscene" target="_blank" rel="noopener noreferrer">demoscene</a><br>
+    <a href="https://en.wikipedia.org/wiki/2_Hours_Doing_Nothing" target="_blank" rel="noopener noreferrer">2 hours doing nothing</a><br>
+    <a href="https://xenopraxis.net/readings/haraway_companion.pdf" target="_blank" rel="noopener noreferrer">Haraway Companion</a><br>
+    <a href="https://mindyseu.com/metaverse/" target="_blank" rel="noopener noreferrer">The metaverse</a><br>
+    <a href="https://toxi.co.uk/index.html" target="_blank" rel="noopener noreferrer">Toxi</a><br>
+    <a href="https://lab.serotoninphobia.info/" target="_blank" rel="noopener noreferrer">2 seratonin phobia</a><br>
+    <a href="https://acca.melbourne/video/laresa-kosloff-artist-interview-whos-afraid-of-public-space/" target="_blank" rel="noopener noreferrer">2 Laressa Kosloff interview</a><br>
+    <a href="https://mimionuoha.com/about" target="_blank" rel="noopener noreferrer">2 Mimi Onohua</a>
+  </p>
+</div>
+
+</body>
+</html>

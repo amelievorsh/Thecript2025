@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Interactive Artwork Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('sound genrative.jpg') no-repeat center center fixed;
+      background-color: #71976c;
+      background-size: cover;
+      font-family: 'Courier New', Courier, monospace;
+      color: #71976c;
+      text-align: center;
+      position: relative;
+      height: 100vh;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #00ffcc;
+      text-shadow: 0 0 5px #1a3731, 0 0 10px #400638;
+      margin: 1rem 0;
+    }
+
+    .text-box {
+      position: absolute;
+      width: 300px;
+      background-color: rgba(0, 0, 0, 0.9);
+      padding: 20px;
+      color: #37ca48;
+      text-shadow: 0 0 5px #031612, 0 0 10px #400638;
+      font-size: 16px;
+      border: 2px solid #54e5ff;
+      box-shadow: 0 0 12px #0e773f;
+    }
+
+    /* Top Left */
+    .box-1 {
+      top: 50px;
+      left: 50px;
+    }
+
+    /* Top Right */
+    .box-2 {
+      top: 150px;
+      right: 50px;
+    }
+
+    /* Bottom Center */
+    .box-3 {
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    a {
+      color: #3cf6f6;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-shadow: 0 0 10px #fff;
+    }
+
+    /* Optional: background responsive height fix */
+    html, body {
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Text Boxes -->
+  <div class="text-box box-1">
+    <h1>but what is this...</h1>
+    <p>The projection that is playing on the wall is a live feed of the sketch that is running in the background...</p>
+  </div>
+<br>
+
+  <div class="text-box box-2">
+    <h1>reflections</h1>
+    <p>The artworks created for this project are a reflection of the complex relationship between technology, art, and the human experience...</p>
+  </div>
+
+  <div class="text-box box-3">
+    <h1>LINKS (for further reading)</h1>
+    <p>
+      <a href="https://www.goodreads.com/book/show/42771901-how-to-do-nothing">how to do nothing</a><br>
+      <a href="https://legacyrussell.com/GLITCHFEMINISM">glitch feminism</a><br>
+      <a href="https://www.taylorfrancis.com/...">Sampling Sexuality</a><br>
+      <a href="https://cyberfeminismindex.com/">cyberfeminism index</a><br>
+      <a href="https://en.wikipedia.org/wiki/Demoscene">demoscene</a><br>
+      <a href="https://en.wikipedia.org/wiki/2_Hours_Doing_Nothing">2 hours doing nothing</a><br>
+      <a href="https://xenopraxis.net/readings/haraway_companion.pdf">Haraway Companion</a><br>
+      <a href="https://mindyseu.com/metaverse/">The metaverse</a><br>
+      <a href="https://toxi.co.uk/index.html">Toxi</a>
+    </p>
+  </div>
+
+</body>
+</html>

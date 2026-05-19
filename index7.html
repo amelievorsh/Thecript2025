@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Web-of-lies</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geo:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      font-family: 'Geo', sans-serif;
+      color: #a165e2;
+    }
+
+    #overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      background: rgba(31, 29, 29, 0.13);
+      padding: 2rem 1rem;
+      box-sizing: border-box;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    h1 {
+      max-width: 90%;
+      font-size: 5rem;
+      color: #7400f0;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 8px #6341a7;
+      text-align: center;
+      word-wrap: break-word;
+    }
+
+    p { /* This refers to the main page paragraphs, not the alert paragraph */
+      max-width: 90%;
+      font-size: 2rem;
+      text-align: left;
+      color: #25dc41;
+      text-shadow: 0 0 6px #8bffcf;
+      margin-bottom: 2rem;
+      word-wrap: break-word;
+    }
+
+    .button {
+      background-color: #5e4b8b;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 2rem;
+      cursor: pointer;
+      border-radius: 4px;
+      text-decoration: none;
+      box-shadow: 0 0 10px #dab8ff;
+      transition: background 0.3s ease;
+      display: inline-block;
+    }
+
+    .button:hover {
+      background-color: #3c2d60;
+    }
+
+    canvas {
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-attachment: fixed;
+      z-index: 1;
+    }
+
+    /* --- General Alert Box Styles --- */
+    .alert-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: #90ee90; /* Light green */
+      border: 3px solid purple;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      z-index: 2000; /* Ensure it's on top */
+      display: none; /* Hidden by default */
+      text-align: center;
+      font-family: 'Courier New Bold', monospace, 'Courier New', Courier; /* Consistent font for alert */
+      color: #333; /* Darker text for better readability on light green */
+      max-width: 90%; /* Ensure it doesn't overflow on small screens */
+      width: 400px; /* Specific width, adjust as needed */
+      box-sizing: border-box;
+    }
+
+    .alert-box p { /* Styles for the paragraph inside the alert box */
+      margin: 0 0 20px 0; /* Space below the message */
+      font-size: 1.8rem; /* Default font size for alert message */
+      line-height: 1.4;
+      color: #333; /* Ensures text color inside alert is readable */
+    }
+
+    .alert-box button {
+      background-color: purple;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: 'Courier New Bold', monospace, 'Courier New', Courier; /* Consistent font for alert button */
+      font-size: 1.2rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .alert-box button:hover {
+      background-color: darkmagenta;
+    }
+
+    /* --- Media Queries for Responsiveness --- */
+
+    /* For Tablets and smaller Laptops */
+    @media (max-width: 1024px) {
+      h1 { font-size: 4rem; }
+      p { font-size: 1.8rem; } /* Main page paragraphs */
+      .button { font-size: 1.8rem; padding: 10px 20px; }
+      /* You can add specific adjustments for .alert-box if needed at this breakpoint */
+    }
+
+    /* For Mobile Phones */
+    @media (max-width: 768px) {
+      #overlay { padding: 1rem 0.5rem; }
+      h1 { font-size: 2.5rem; }
+      p { font-size: 1.2rem; } /* Main page paragraphs */
+      .button { font-size: 1.5rem; padding: 8px 16px; }
+
+      .alert-box {
+          width: auto; /* Allow alert box to shrink more on smaller mobile */
+          margin-left: 10px;
+          margin-right: 10px;
+      }
+      .alert-box p { font-size: 1.5rem; } /* Slightly smaller alert text on mobile */
+      .alert-box button { font-size: 1.1rem; padding: 10px 20px;}
+    }
+
+    /* For very small mobile devices */
+    @media (max-width: 480px) {
+      h1 { font-size: 1.8rem; }
+      p { font-size: 1rem; } /* Main page paragraphs */
+      .button { font-size: 1.2rem; padding: 6px 12px; }
+
+      .alert-box p { /* Specific adjustment for alert paragraph on very small screens */
+        font-size: 1.2rem; /* This was the original nested media query, now correctly placed */
+      }
+      .alert-box button { font-size: 1rem; padding: 8px 15px;}
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+  <script src="vector2.js" defer></script>
+</head>
+<body>
+  <div id="overlay">
+    <h1>Drag your finger across the screen</h1>
+    <p> 
+      Please patiently wait your turn.
+      <br><br><br>
+      machine will dictate your next move.
+      <br><br>
+      Please trace the projected lines with one of the pens provided.
+      <br><br>
+      Do not stray from the lines.
+      <br><br>
+      DO NOT STRAY FROM THE LINES.
+      <br><br>
+      Click onto the next page once you have completed the task.
+      <br><br><br>
+    </p>
+    <a class="button" href="Indexwait.html">BEWARE</a>
+  </div>
+
+  <div id="customAlert" class="alert-box">
+    <p>
+      Move to SECTION 1 and await further instruction
+      <br>
+      Click *STUCK* once completed task
+    </p>
+    <button id="alertDoneButton">STUCK</button>
+  </div>
+
+  <script>
+    // Wait for the entire page to load
+    window.onload = function() {
+      const alertBox = document.getElementById('customAlert');
+      const alertDoneButton = document.getElementById('alertDoneButton');
+
+      // Show the alert after 2 seconds
+      setTimeout(function() {
+        if (alertBox) {
+          alertBox.style.display = 'block'; // Or 'flex' if you want to use flexbox properties for centering content within the alert
+        }
+      }, 2000); // 2000 milliseconds = 2 seconds
+
+      // When the "Done" button is clicked, hide the alert
+      if (alertDoneButton) {
+        alertDoneButton.addEventListener('click', function() {
+          if (alertBox) {
+            alertBox.style.display = 'none';
+          }
+        });
+      }
+    };
+    </script>
+</body>
+</html>

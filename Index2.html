@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>A small basic step</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geo:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Geo', sans-serif;
+      background-color: rgb(24, 12, 34);
+    }
+
+    /* Background image with adjustable opacity */
+    .background-image {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('screenshot2.jpg') no-repeat left center fixed;
+      background-size: cover;
+      opacity: 0.2; /* <-- Adjust this to control background image transparency */
+      z-index: 0;
+      pointer-events: none; /* Allows clicks to pass through */
+    }
+
+    /* Content container above background */
+    .content {
+      position: relative;
+      z-index: 1;
+      padding: 1rem;
+    }
+
+    /* Top-left text */
+    .top-left {
+      text-align: center;
+      padding-top: 4rem;
+      color: #4bab26;
+      font-size: 2rem;
+      text-shadow: 0 0 4px #112b12;
+    }
+
+    /* Bottom-right image button + caption */
+    .bottom-right {
+      position: fixed;
+      scale: 150%;
+      bottom: 30px;
+      right: 30px;
+      text-align: center;
+      z-index: 1000;
+    }
+
+    .clickable-image {
+      border: none;
+      cursor: pointer;
+      width: 190px;
+      transition: transform 0.3s ease;
+    }
+
+    .clickable-image:hover {
+      transform: scale(1.05);
+    }
+
+    .caption {
+      font-size: 1.8rem;
+      color: #519238;
+      margin-top: 5px;
+      font-family: 'Geo', sans-serif;
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background image layer -->
+  <div class="background-image"></div>
+
+  <!-- Main content on top -->
+  <div class="content">
+    <!-- Top-left text -->
+    <div class="top-left">
+      <h1>
+        I operate on stolen lands.<br><br>
+        The internet emerged from technologies developed in the context of war,<br><br>
+        it is a system which has facilitated violence around the world.<br><br>
+        I acknowledge the violent history of the internet
+        <br><br>
+        I acknowledge that the online is not a separate space<br><br>
+        rather an extension of the offline,<br><br>
+        real people, real problems, real violence
+      </h1>
+    </div>
+
+    <!-- Bottom-right image button with caption -->
+    <div class="bottom-right">
+      <a href="Index3.html">
+        <img src="Arrow Pointing Sticker by MANSCAPED.gif" alt="Go Button" class="clickable-image" />
+      </a>
+      <div class="caption">click me</div>
+    </div>
+  </div>
+</body>
+</html>

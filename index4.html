@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Interactive Artwork Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geo:ital@0;1&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('sound genrative.jpg') no-repeat center center fixed;
+      background-color: #71976c;
+      background-size: cover;
+      font-family: 'Geo', Courier, monospace;
+      size: 30px;
+      color: #71976c;
+      text-shadow: #144a40;
+      text-align: center;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 2rem 1rem 1rem;
+      flex-wrap: wrap;
+
+    }
+
+    .header img {
+      width: 200px;
+      height: auto;
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size:3rem;
+      color: #00ffcc;
+      text-shadow: 0 0 5px #1a3731, 0 0 10px #400638;
+      margin: 1rem 0;
+    }
+
+    h2 {
+      font-size: 4rem;
+      color: #ffffff;
+      text-shadow: 0 0 0.5rem #1a3731, 0 0 0.5rem #400638;
+      margin: 1rem 0;
+    }
+
+    .text-box {
+      position: relative;
+      width: 500px;
+      background-color: rgba(0, 0, 0, 0.775);
+      padding: 20px;
+      color: #37ca48;
+      text-shadow: 0 0 1rem #10372f, 0 0 1.5rem #400638;
+      font-size: 40px;
+      border: 4px solid #191a29bc;
+      box-shadow: 0 0 1rem #0e773f;
+    }
+
+    /* Top Left */
+    .box-1 {
+      top: 100px;
+      left: 50px;
+      position: left;
+      text-align: left;
+    }
+
+    /* Top Right */
+    .box-2 {
+      top: 10px;
+      left: 900px;
+      position: right;
+      text-align: left;
+    }
+
+    /* Bottom Center */
+    .box-3 {
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      position: bottom;
+    }
+
+    a {
+      color: #3cf6f6;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-shadow: 0 0 10px #fff;
+    }
+
+
+    .sketch-container {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0;
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .bottom-video {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 180px;
+      text-align: center;
+    }
+
+    .bottom-video video {
+      width: 100%;
+      border: 2px solid #144a40;
+      border-radius: 0px;
+    }
+
+    .caption {
+      font-size: 0.8rem;
+      color: #299882;
+      margin-top: 5px;
+      font-family: monospace;
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+
+    .continue-button {
+      margin-top: 50px;
+      color: #3cf6f6;
+      font-size: 30px;
+      border: none;
+      background: none;
+      cursor: pointer;
+
+    }
+
+    .text-button {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 1rem;
+      padding: 10px 20px;
+      color: #fff;
+      background-color: #25d25f;
+      text-decoration: none;
+      border: 2px solid #54e5ff;
+      border-radius: 4px;
+      box-shadow: 0 0 8px #0e773f;
+      transition: all 0.3s ease;
+      animation: blink 0.5s steps(1) infinite;
+    }
+
+    .link {
+      font-family: monospace;
+      font-size: 2rem;
+      color: #3db004;
+      transition: all 0.3s ease;
+    }
+    .text-button:hover {
+      background-color: #388c28;
+      box-shadow: 0 0 12px #ff00ff, 0 0 20px #1ab382;
+    }
+    .nav-buttons a:hover {
+      background-color: #4e17b6;
+    }
+
+    /* Mobile Compatibility Adjustments */
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      h2 {
+        font-size: 2.5rem; /* Adjusted for better mobile scaling */
+      }
+
+      .header img {
+        width: 120px;
+      }
+
+      .text-box {
+        width: 90%; /* Make text boxes nearly full width */
+        margin: 1rem auto; /* Center text boxes and add vertical spacing */
+        font-size: 1.2rem; /* Adjust font size for readability */
+        padding: 15px;
+        position: static; /* Remove absolute positioning for mobile */
+        transform: none; /* Remove transform for mobile */
+      }
+
+      /* Reset specific box positions for mobile */
+      .box-1, .box-2, .box-3 {
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        position: static;
+        text-align: center; /* Center text in boxes for mobile */
+      }
+
+      .text-box p {
+        font-size: 1rem; /* Adjust paragraph font size */
+        padding: 0; /* Remove padding if not needed for mobile */
+      }
+
+      .bottom-video {
+        width: 120px;
+        bottom: 10px;
+        right: 10px;
+      }
+
+      .continue-button {
+        font-size: 1.5rem; /* Adjust link font size for mobile */
+        margin-top: 20px; /* Reduce top margin for links */
+      }
+
+      .text-button {
+        font-size: 0.9rem; /* Smaller button text for mobile */
+        padding: 8px 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      .text-box {
+        font-size: 1rem;
+        padding: 10px;
+      }
+
+      .continue-button {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <img src="Tech Coding Sticker by Sibylle Berg.gif" alt="Left GIF" />
+    <h2>while you wait...</h2>
+    <img src="Tech Coding Sticker by Sibylle Berg.gif" alt="Right GIF" />
+  </div>
+ 
+  <div class="text-box box-1">
+    <h1>but what is this...</h1>
+    <p>The projection that is playing on the wall is a live feed of the sketch that is running in the background.
+      <br>
+      <br>
+         The sketch is a generative artwork, created using p5.js (a creative coding language) that simelataneously genrates sound and visualises it.
+         <br> 
+         <br>
+         Through inviting the viewer to engage with the work on a physical level, the work becomes a collaborative experience, 
+         where the viewer's actions and interactions shape the outcome of the piece.
+         <br>
+         <br>
+         However the viewer is not in control of the outcome,
+          rather they are a tool which translates the work into a new form.
+          <br>
+          <br>
+         The work is constantly evolving and changing, reflecting the ways in which technology shapes our experiences and perceptions.
+    </p>
+  </div>
+
+ <div class="text-box box-2">
+      <br>
+      Space, command, body, descisions, and action are all dictated by technology within this space.
+      <br>
+      <br>
+      The work is a reflection of the ways in which we are constantly bombarded with information and stimuli.
+      <br> 
+      <br>
+       how do we navigate this landscape of constant distraction,
+      entertainment, and (mis)information?
+      <br>
+      <br>
+       The implications of our increasingly digital world, and the ways that we allow technology to dictate our descisions,
+      relationships, and our understanding of ourselves, have a verying impact. 
+      <br>
+      <br>
+      how much autonomy do you have over your own life?
+      <br>
+    </p>
+  </div>
+
+  <div class="sketch-container">
+    </div>
+  <br>
+  <div class="text-box box-3">
+    <h1>LINKS (for futher reading)</h1>
+    <p> <a class="continue-button" href="https://www.goodreads.com/book/show/42771901-how-to-do-nothing">how to do nothing</a>
+        <br>
+        <a class="continue-button" href="https://legacyrussell.com/GLITCHFEMINISM">glitch feminism</a>
+        <br>
+        <a class="continue-button" href=" https://www.taylorfrancis.com/chapters/edit/10.4324/9781315094588-13/sampling-sexuality-gender-technology-body-dance-music-barbara-bradby">Sampling Sexuality</a>
+        <br>
+        <a class="continue-button" href=" https://cyberfeminismindex.com/">cyberfeminism index</a>  
+        <br>
+        <a class="continue-button" href="https://en.wikipedia.org/wiki/Demoscene">demoscene</a>
+        <br>
+        <a class="continue-button" href="https://en.wikipedia.org/wiki/2_Hours_Doing_Nothing">2 hours doing nothing</a>
+        <br>    
+        <a class="continue-button" href="https://xenopraxis.net/readings/haraway_companion.pdf">Haraway Companion</a>
+        <br>    
+        <a class="continue-button" href="https://mindyseu.com/metaverse/">The metaverse</a>
+        <br>  
+        <a class="continue-button" href="https://toxi.co.uk/index.html">Toxi</a>
+        <br>
+      </p>
+  </div>
+
+  <div class="bottom-video">
+    <a href="index1.html" class="text-button">act like it's fine y don't U</a>
+  </div>
+  
+
+</body>
+</html>
